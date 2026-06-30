@@ -21,3 +21,4 @@ frontend/build/
 
 # Misc
 *.tmp
+.env*

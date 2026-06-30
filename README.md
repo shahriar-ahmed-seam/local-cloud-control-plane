@@ -8,7 +8,7 @@
 
 A production-grade command center that unifies **continuous GitOps delivery**, **chaos engineering**, and **AWS-style cloud simulation** on Kubernetes — running entirely on your machine, at **zero cloud cost**.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_Console-6366f1?style=for-the-badge&logo=vercel&logoColor=white)](https://github.com/shahriar-ahmed-seam/local-cloud-control-plane)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_Console-6366f1?style=for-the-badge&logo=vercel&logoColor=white)](https://lccp-control-plane.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-06b6d4?style=for-the-badge)](LICENSE)
 [![React](https://img.shields.io/badge/React-18-22d3ee?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-ready-326ce5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://kubernetes.io)
@@ -139,6 +139,8 @@ chmod +x setup.sh && ./setup.sh
 ## ☁️ Deploy to Vercel
 
 The console is a static SPA and deploys to Vercel with zero config (a `vercel.json` is included for SPA routing).
+
+> 🌐 **Live:** https://lccp-control-plane.vercel.app
 
 ```bash
 vercel --prod
