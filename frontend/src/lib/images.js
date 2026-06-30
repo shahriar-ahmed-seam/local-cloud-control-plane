@@ -1,77 +1,43 @@
 /**
  * Curated cinematic imagery (Unsplash).
- * Images are served from the Unsplash CDN with on-the-fly optimisation params.
- * Each entry keeps photographer attribution to comply with Unsplash guidelines.
+ * The base URLs below were resolved live from the Unsplash API (they include the
+ * required `ixid`/`ixlib` delivery params). We append on-the-fly optimisation
+ * params for crisp, fast-loading 4K-grade imagery. Each entry keeps photographer
+ * attribution to comply with Unsplash guidelines.
  *
  * To refresh this catalog from the Unsplash API at build time, run:
  *   UNSPLASH_ACCESS_KEY=<key> npm run fetch:images
  * (see scripts/fetch-images.js). The app never exposes the key to the browser.
  */
 
-const cdn = (id, w = 2400, q = 80) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=${q}`;
+const sized = (base, w = 2400, q = 80) =>
+  `${base}&auto=format&fit=crop&w=${w}&q=${q}`;
+
+const RAW = {
+  hero1: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixid=M3w5ODkxNDZ8MHwxfHNlYXJjaHwxfHxwbGFuZXQlMjBlYXJ0aCUyMG5ldHdvcmslMjBhdCUyMG5pZ2h0fGVufDF8MHx8fDE3ODI4MzQyOTl8MA&ixlib=rb-4.1.0',
+  hero2: 'https://images.unsplash.com/photo-1660165458059-57cfb6cc87e5?ixid=M3w5ODkxNDZ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRhdGElMjB0ZWNobm9sb2d5JTIwM2QlMjByZW5kZXJ8ZW58MXwwfHx8MTc4MjgzNDMwMHww&ixlib=rb-4.1.0',
+  hero3: 'https://images.unsplash.com/photo-1739054730201-4b6463484e3c?ixid=M3w5ODkxNDZ8MHwxfHNlYXJjaHwxfHxmdXR1cmlzdGljJTIwZGF0YSUyMGNlbnRlciUyMGJsdWV8ZW58MXwwfHx8MTc4MjgzNDMwMHww&ixlib=rb-4.1.0',
+  datacenter: 'https://images.unsplash.com/photo-1691435828932-911a7801adfb?ixid=M3w5ODkxNDZ8MHwxfHNlYXJjaHwxfHxzZXJ2ZXIlMjByb29tJTIwZGF0YSUyMGNlbnRlciUyMGNhYmxlc3xlbnwxfDB8fHwxNzgyODM0MzAxfDA&ixlib=rb-4.1.0',
+  circuit: 'https://images.unsplash.com/photo-1562408590-e32931084e23?ixid=M3w5ODkxNDZ8MHwxfHNlYXJjaHwxfHxjaXJjdWl0JTIwYm9hcmQlMjBtYWNybyUyMHRlY2hub2xvZ3l8ZW58MXwwfHx8MTc4MjgzNDMwMXww&ixlib=rb-4.1.0',
+  code: 'https://images.unsplash.com/photo-1733412505442-36cfa59a4240?ixid=M3w5ODkxNDZ8MHwxfHNlYXJjaHwxfHxwcm9ncmFtbWluZyUyMHNvdXJjZSUyMGNvZGUlMjBkYXJrJTIwc2NyZWVufGVufDF8MHx8fDE3ODI4MzQzMDJ8MA&ixlib=rb-4.1.0',
+  chaos: 'https://images.unsplash.com/photo-1504123010103-b1f3fe484a32?ixid=M3w5ODkxNDZ8MHwxfHNlYXJjaHwxfHxsaWdodG5pbmclMjBlbmVyZ3klMjBzdG9ybSUyMGFic3RyYWN0fGVufDF8MHx8fDE3ODI4MzQzMDN8MA&ixlib=rb-4.1.0',
+  globe: 'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?ixid=M3w5ODkxNDZ8MHwxfHNlYXJjaHwxfHxlYXJ0aCUyMGZyb20lMjBzcGFjZSUyMGJsdWUlMjBwbGFuZXR8ZW58MXwwfHx8MTc4MjgzNDMwM3ww&ixlib=rb-4.1.0',
+  abstract: 'https://images.unsplash.com/photo-1557683316-973673baf926?ixid=M3w5ODkxNDZ8MHwxfHNlYXJjaHwxfHxwdXJwbGUlMjBibHVlJTIwZ3JhZGllbnQlMjBhYnN0cmFjdHxlbnwxfDB8fHwxNzgyODM0MzA0fDA&ixlib=rb-4.1.0',
+};
 
 export const HERO_IMAGES = [
-  {
-    id: '1451187580459-43490279c0fa',
-    url: cdn('1451187580459-43490279c0fa', 2880, 85),
-    alt: 'Earth at night with a glowing global network',
-    credit: 'NASA',
-    creditUrl: 'https://unsplash.com/@nasa',
-  },
-  {
-    id: '1639322537228-f710d846310a',
-    url: cdn('1639322537228-f710d846310a', 2880, 85),
-    alt: 'Abstract 3D render of flowing data',
-    credit: 'Growtika',
-    creditUrl: 'https://unsplash.com/@growtika',
-  },
-  {
-    id: '1635070041078-e363dbe005cb',
-    url: cdn('1635070041078-e363dbe005cb', 2880, 85),
-    alt: 'Cinematic abstract network mesh',
-    credit: 'Growtika',
-    creditUrl: 'https://unsplash.com/@growtika',
-  },
-];
+  { url: sized(RAW.hero1, 2880, 85), alt: 'Earth at night with a glowing global network', credit: 'NASA', creditUrl: 'https://unsplash.com/@nasa' },
+  { url: sized(RAW.hero2, 2880, 85), alt: 'Cinematic abstract 3D technology render', credit: 'and machines', creditUrl: 'https://unsplash.com/@and_machines' },
+  { url: sized(RAW.hero3, 2880, 85), alt: 'Blue and black abstract data lines', credit: 'Logan Voss', creditUrl: 'https://unsplash.com/@loganvoss' },
+].map((i, idx) => ({ id: `hero-${idx}`, ...i }));
 
 export const SECTION_IMAGES = {
-  datacenter: {
-    url: cdn('1558494949-ef010cbdcc31', 1800),
-    alt: 'Server room network cabling',
-    credit: 'Taylor Vick',
-    creditUrl: 'https://unsplash.com/@tvick',
-  },
-  circuit: {
-    url: cdn('1518770660439-4636190af475', 1800),
-    alt: 'Macro shot of a circuit board',
-    credit: 'Umberto',
-    creditUrl: 'https://unsplash.com/@umby',
-  },
-  code: {
-    url: cdn('1555066931-4365d14bab8c', 1800),
-    alt: 'Source code on a dark screen',
-    credit: 'Markus Spiske',
-    creditUrl: 'https://unsplash.com/@markusspiske',
-  },
-  chaos: {
-    url: cdn('1614064641938-3bbee52942c7', 1800),
-    alt: 'Energetic abstract light storm',
-    credit: 'Andrew Stutesman',
-    creditUrl: 'https://unsplash.com/@drwmrk',
-  },
-  globe: {
-    url: cdn('1446776877081-d282a0f896e2', 1800),
-    alt: 'Earth from orbit',
-    credit: 'NASA',
-    creditUrl: 'https://unsplash.com/@nasa',
-  },
-  abstract: {
-    url: cdn('1620641788421-7a1c342ea42e', 1800),
-    alt: 'Soft gradient abstract waves',
-    credit: 'Pawel Czerwinski',
-    creditUrl: 'https://unsplash.com/@pawel_czerwinski',
-  },
+  datacenter: { url: sized(RAW.datacenter, 1800), alt: 'Server room network cabling', credit: 'Albert Stoynov', creditUrl: 'https://unsplash.com/@albertstoynov' },
+  circuit: { url: sized(RAW.circuit, 1800), alt: 'Macro shot of a blue circuit board', credit: 'Umberto', creditUrl: 'https://unsplash.com/@umby' },
+  code: { url: sized(RAW.code, 1800), alt: 'Source code running on a dark screen', credit: 'Mohammad Rahmani', creditUrl: 'https://unsplash.com/@afgprogrammer' },
+  chaos: { url: sized(RAW.chaos, 1800), alt: 'Time-lapse lightning storm', credit: 'Johannes Plenio', creditUrl: 'https://unsplash.com/@jplenio' },
+  globe: { url: sized(RAW.globe, 1800), alt: 'Earth from space with clouds', credit: 'NASA', creditUrl: 'https://unsplash.com/@nasa' },
+  abstract: { url: sized(RAW.abstract, 1800), alt: 'Soft blue-to-dark gradient', credit: 'Luke Chesser', creditUrl: 'https://unsplash.com/@lukechesser' },
 };
 
 export const ATTRIBUTION = [
