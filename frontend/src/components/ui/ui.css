@@ -1,0 +1,151 @@
+/* ===================== Card ===================== */
+.ui-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.ui-card-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--gradient);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ui-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.ui-card-heading { display: flex; align-items: center; gap: 12px; }
+.ui-card-icon {
+  width: 40px; height: 40px;
+  border-radius: 11px;
+  display: grid; place-items: center;
+  font-size: 1.1rem;
+  background: var(--gradient-soft);
+  border: 1px solid var(--border);
+}
+.ui-card-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ui-card-subtitle { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+.ui-card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ===================== Badge ===================== */
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.ui-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ui-badge-success { background: rgba(52, 211, 153, 0.14); color: var(--success); border-color: rgba(52,211,153,0.3); }
+.ui-badge-danger { background: rgba(251, 113, 133, 0.14); color: var(--danger); border-color: rgba(251,113,133,0.3); }
+.ui-badge-warning { background: rgba(251, 191, 36, 0.14); color: var(--warning); border-color: rgba(251,191,36,0.3); }
+.ui-badge-info { background: rgba(56, 189, 248, 0.14); color: var(--info); border-color: rgba(56,189,248,0.3); }
+.ui-badge-accent { background: var(--gradient-soft); color: var(--accent); border-color: var(--accent-glow); }
+.ui-badge-neutral { background: var(--surface-hover); color: var(--text-soft); border-color: var(--border); }
+
+/* ===================== Button ===================== */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.ui-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ui-btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+.ui-btn-md { padding: 9px 18px; font-size: 0.85rem; }
+.ui-btn-lg { padding: 13px 26px; font-size: 0.95rem; }
+.ui-btn-icon { font-size: 1em; }
+
+.ui-btn-primary { background: var(--gradient); color: #fff; box-shadow: 0 6px 20px var(--accent-glow); }
+.ui-btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 28px var(--accent-glow); }
+
+.ui-btn-ghost { background: var(--surface-hover); color: var(--text); border-color: var(--border); }
+.ui-btn-ghost:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+
+.ui-btn-danger { background: rgba(251,113,133,0.12); color: var(--danger); border-color: rgba(251,113,133,0.35); }
+.ui-btn-danger:hover:not(:disabled) { background: var(--danger); color: #fff; transform: translateY(-2px); }
+
+.ui-btn-outline { background: transparent; color: var(--text); border-color: var(--border-strong); }
+.ui-btn-outline:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+
+.ui-spinner {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ===================== Stat ===================== */
+.ui-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  transition: all var(--transition);
+}
+.ui-stat:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+.ui-stat-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.ui-stat-icon { font-size: 1rem; }
+.ui-stat-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
+.ui-stat-value { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.ui-stat-unit { font-size: 0.9rem; color: var(--text-muted); margin-left: 4px; font-weight: 500; }
+.ui-stat-trend { font-size: 0.76rem; margin-top: 8px; font-weight: 600; }
+.ui-stat-trend.up { color: var(--success); }
+.ui-stat-trend.down { color: var(--danger); }
+
+/* ===================== Gauge ===================== */
+.ui-gauge { position: relative; display: grid; place-items: center; }
+.ui-gauge-center { position: absolute; text-align: center; }
+.ui-gauge-value { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; display: block; line-height: 1; }
+.ui-gauge-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ===================== Progress ===================== */
+.ui-progress { height: 7px; background: var(--surface-hover); border-radius: 999px; overflow: hidden; }
+.ui-progress-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+.ui-progress-accent { background: var(--gradient); }
+.ui-progress-success { background: var(--success); }
+.ui-progress-warning { background: var(--warning); }
+.ui-progress-danger { background: var(--danger); }
+
+/* ===================== Empty ===================== */
+.ui-empty { text-align: center; padding: 48px 20px; color: var(--text-muted); }
+.ui-empty-icon { font-size: 2.4rem; opacity: 0.4; margin-bottom: 12px; }
+.ui-empty-title { font-weight: 600; color: var(--text-soft); }
+.ui-empty-hint { font-size: 0.85rem; margin-top: 6px; }
+
+.ui-sparkline { display: block; }

@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  lccp-gitops:
+    build:
+      context: ./gitops-engine
+      dockerfile: Dockerfile
+    container_name: lccp-gitops
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - GIT_REPO_PATH=/app/infra-repo
+      - POLL_INTERVAL=30
+    volumes:
+      - ./infra-repo-example:/app/infra-repo:ro
+    networks:
+      - lccp-network
+    restart: unless-stopped
+
+  lccp-chaos:
+    build:
+      context: ./chaos-engine
+      dockerfile: Dockerfile
+    container_name: lccp-chaos
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+    networks:
+      - lccp-network
+    restart: unless-stopped
+
+  lccp-metrics:
+    build:
+      context: ./metrics
+      dockerfile: Dockerfile
+    container_name: lccp-metrics
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+    networks:
+      - lccp-network
+    restart: unless-stopped
+
+  lccp-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: lccp-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_GITOPS_API=http://localhost:3001
+      - REACT_APP_CHAOS_API=http://localhost:3002
+      - REACT_APP_METRICS_API=http://localhost:3003
+    depends_on:
+      - lccp-gitops
+      - lccp-chaos
+      - lccp-metrics
+    networks:
+      - lccp-network
+    restart: unless-stopped
+
+networks:
+  lccp-network:
+    driver: bridge

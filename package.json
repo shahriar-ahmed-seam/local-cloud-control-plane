@@ -1,0 +1,36 @@
+{
+  "name": "local-cloud-control-plane",
+  "version": "2.0.0",
+  "description": "A production-grade control plane unifying GitOps delivery, chaos engineering, and AWS-style cloud simulation on Kubernetes — running locally at zero cloud cost.",
+  "private": true,
+  "workspaces": [
+    "gitops-engine",
+    "chaos-engine",
+    "metrics",
+    "frontend"
+  ],
+  "scripts": {
+    "install-all": "npm install && npm install --workspaces",
+    "dev": "docker-compose up",
+    "dev:gitops": "cd gitops-engine && npm run dev",
+    "dev:chaos": "cd chaos-engine && npm run dev",
+    "dev:metrics": "cd metrics && npm run dev",
+    "dev:frontend": "cd frontend && npm start"
+  },
+  "keywords": [
+    "gitops",
+    "kubernetes",
+    "chaos-engineering",
+    "devops",
+    "cloud-simulation",
+    "sre",
+    "observability",
+    "reconciliation",
+    "drift-detection",
+    "control-plane",
+    "react",
+    "dashboard"
+  ],
+  "author": "Shahriar Ahmed",
+  "license": "MIT"
+}

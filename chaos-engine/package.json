@@ -1,0 +1,19 @@
+{
+  "name": "chaos-engine",
+  "version": "1.0.0",
+  "description": "Chaos engineering failure injector for LCCP",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@kubernetes/client-node": "^0.20.0",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

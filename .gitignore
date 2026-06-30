@@ -1,0 +1,23 @@
+node_modules/
+dist/
+build/
+*.log
+.env
+.DS_Store
+*.swp
+.vscode/
+.idea/
+coverage/
+.cache/
+# Environments
+.env.local
+.env.*.local
+
+# Vercel
+.vercel
+
+# Build output
+frontend/build/
+
+# Misc
+*.tmp
